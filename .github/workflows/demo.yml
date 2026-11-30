@@ -1,0 +1,32 @@
+name: Synthetic attendance demo
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check script.js
+      - name: Verify the public fixtures
+        run: python -m unittest -v test_demo
+      - name: Package static demo
+        run: |
+          mkdir site
+          cp index.html teacher-data.html styles.css script.js IOT.json Java.json site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish synthetic demo
+        id: publish
+        uses: actions/deploy-pages@v4

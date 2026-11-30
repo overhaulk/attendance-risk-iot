@@ -2,6 +2,8 @@
 
 An industrial IoT prototype connecting an ESP32 and GT5X fingerprint sensor to attendance reporting. The browser dashboard runs offline against two synthetic course exports. A separate PyTorch classifier uses attendance rates, absence streaks and marks to reproduce a demo risk label.
 
+[Open the synthetic attendance dashboard](https://overhaulk.github.io/attendance-risk-iot/)
+
 ## Run the dashboard
 
 From the repository root run `python -m http.server 8000 --bind 127.0.0.1` and open [the local dashboard](http://127.0.0.1:8000). The sample names, attendance and marks are generated. The professor view is a client-side demonstration control. A real deployment needs server-side authentication and access control.
