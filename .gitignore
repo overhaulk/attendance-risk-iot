@@ -1,3 +1,9 @@
 __pycache__/
 artifacts/
 *.pt
+
+device_config.h
+ai_model/artifacts/
+server.log
+server.err
+__pycache__/

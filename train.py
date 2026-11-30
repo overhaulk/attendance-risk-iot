@@ -19,7 +19,7 @@ def _require_torch():
     except ImportError as exc:
         raise SystemExit(
             "PyTorch is not installed. Install dependencies with: "
-            "pip install -r ai_model/requirements.txt"
+            "pip install -r requirements.txt"
         ) from exc
     return torch, nn, DataLoader, TensorDataset
 

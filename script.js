@@ -5,12 +5,11 @@ let modelPredictions = [];
 let modelPredictionSource = "live-attendance-fallback";
 let isAdmin = false;
 
-const MODEL_PREDICTIONS_PATH = "../ai_model/artifacts/risk_predictions.json";
+const MODEL_PREDICTIONS_PATH = "ai_model/artifacts/risk_predictions.json";
 const TEACHER_DATA_URL = "teacher-data.html";
-const ATTENDANCE_API_URL = "https://script.google.com/macros/s/AKfycbwgHq6afWZdxx_TP3OPEOHspCt0udn1jayl_XZn-T4oVmvg8YxeOkrWJkIesqVxZxzV/exec";
 const LOCAL_ATTENDANCE_PATHS = {
-    IOT: "data/IOT.json",
-    Java: "data/Java.json"
+    IOT: "IOT.json",
+    Java: "Java.json"
 };
 
 const courses = [
@@ -189,26 +188,12 @@ async function fetchAttendance(course, batch) {
 }
 
 async function loadAttendanceData(course) {
-    try {
-        const response = await fetch(`${ATTENDANCE_API_URL}?sheet=${course}`);
-        if (!response.ok) {
-            throw new Error("Google Apps Script unavailable");
-        }
-        const payload = await response.json();
-        return { ...payload, headers: normalizeAttendanceHeaders(payload.headers), source: "Google Sheets" };
-    } catch (remoteError) {
-        console.info(`Using local demo data for ${course}.`, remoteError);
-        const localPath = LOCAL_ATTENDANCE_PATHS[course];
-        if (!localPath) {
-            throw remoteError;
-        }
-        const response = await fetch(`${localPath}?t=${Date.now()}`, { cache: "no-store" });
-        if (!response.ok) {
-            throw new Error(`Local demo data missing for ${course}`);
-        }
-        const payload = await response.json();
-        return { ...payload, headers: normalizeAttendanceHeaders(payload.headers), source: "Local Demo Data" };
-    }
+    const localPath = LOCAL_ATTENDANCE_PATHS[course];
+    if (!localPath) throw new Error("Unknown course");
+    const response = await fetch(localPath, { cache: "no-store" });
+    if (!response.ok) throw new Error("Local demo data unavailable");
+    const payload = await response.json();
+    return { ...payload, headers: normalizeAttendanceHeaders(payload.headers), source: "Synthetic demo" };
 }
 
 function normalizeAttendanceHeaders(headers = []) {

@@ -37,14 +37,14 @@
                     <div>
                         <p class="eyebrow">Raw Data Files</p>
                         <h3>Demo Sheet Replacements</h3>
-                        <p>The original professor login pointed to a Google Sheet you do not have. For now, the dashboard uses these local JSON files as sheet-like data.</p>
+                        <p>The dashboard reads two synthetic course registers from this repository.</p>
                     </div>
                 </div>
 
                 <div class="model-detail-grid">
-                    <div><span>IOT</span><strong><a href="data/IOT.json">frontend/data/IOT.json</a></strong></div>
-                    <div><span>Java</span><strong><a href="data/Java.json">frontend/data/Java.json</a></strong></div>
-                    <div><span>Dashboard</span><strong>Falls back automatically</strong></div>
+                    <div><span>IOT</span><strong><a href="IOT.json">IOT.json</a></strong></div>
+                    <div><span>Java</span><strong><a href="Java.json">Java.json</a></strong></div>
+                    <div><span>Dashboard</span><strong>Runs locally</strong></div>
                 </div>
             </section>
 
@@ -57,7 +57,7 @@
                 </div>
                 <p class="teacher-note">
                     Use the same columns as the demo JSON: Name, Enrollment, attendance dates, Required, Can Skip, MID SEM, and INTERNAL.
-                    Then update the Apps Script URL in <strong>frontend/script.js</strong> and the posting URL in <strong>arduino/attendance_device.ino</strong>.
+                    Configure the device endpoint in your local device_config.h. The demonstration dashboard reads synthetic JSON files.
                 </p>
             </section>
         </section>
